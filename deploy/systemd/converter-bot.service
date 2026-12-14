@@ -1,0 +1,24 @@
+[Unit]
+Description=Currency Converter Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/converter_deneg
+Environment=PYTHONUNBUFFERED=1
+Environment=LOG_LEVEL=INFO
+# Рекомендуется вынести секреты в отдельный env-файл:
+# EnvironmentFile=/opt/converter_deneg/.env
+ExecStart=/opt/converter_deneg/venv/bin/python /opt/converter_deneg/bot.py
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+
+# Логи в journald
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

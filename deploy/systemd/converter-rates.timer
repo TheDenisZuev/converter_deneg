@@ -1,0 +1,11 @@
+[Unit]
+Description=Run exchange rate fetch every 6 hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+Persistent=true
+Unit=converter-rates.service
+
+[Install]
+WantedBy=timers.target

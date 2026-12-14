@@ -1,0 +1,13 @@
+[Unit]
+Description=Fetch exchange rates for converter bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/opt/converter_deneg
+Environment=PYTHONUNBUFFERED=1
+Environment=LOG_LEVEL=INFO
+# EnvironmentFile=/opt/converter_deneg/.env
+ExecStart=/opt/converter_deneg/venv/bin/python /opt/converter_deneg/fetch_rates.py
